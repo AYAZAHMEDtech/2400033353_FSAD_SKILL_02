@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<!--
+    hibernate.cfg.xml
+    -----------------
+    Main Hibernate configuration file. Placed in src/main/resources so
+    it is automatically found on the Java classpath at runtime.
+
+    QUICK START:
+      Default config uses H2 (in-memory database) - no DB installation needed.
+      Just run:  mvn compile exec:java
+
+    SWITCH TO MYSQL:
+      1. Comment out the H2 block (OPTION A).
+      2. Uncomment the MySQL block (OPTION B).
+      3. Uncomment mysql-connector-j in pom.xml.
+      4. Create the database: CREATE DATABASE productdb;
+      5. Re-run: mvn compile exec:java
+-->
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- OPTION A: H2 In-Memory Database (DEFAULT - active)
+             Data is lost when the app stops. Best for quick testing. -->
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <property name="hibernate.connection.url">jdbc:h2:mem:productdb;DB_CLOSE_DELAY=-1</property>
+        <!-- DB_CLOSE_DELAY=-1 keeps the in-memory DB alive for the full JVM lifetime -->
+        <property name="hibernate.connection.username">sa</property>
+        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+
+        <!-- OPTION B: MySQL - comment OPTION A and uncomment this block
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/productdb?useSSL=false&amp;serverTimezone=UTC</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">your_password</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        -->
+
+        <!-- Schema Management
+             create      = drop + recreate tables on every run (WIPES DATA)
+             create-drop = create on start, drop when SessionFactory closes
+             update      = add/alter columns without dropping existing data
+             validate    = check schema matches entities; fail if mismatch
+             none        = do nothing (use in production with manual migrations)
+             Using create-drop here so each run starts with fresh data. -->
+        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+
+        <!-- SQL Logging - set both to false in production to reduce log noise -->
+        <property name="hibernate.show_sql">true</property>   <!-- print SQL to console -->
+        <property name="hibernate.format_sql">true</property> <!-- pretty-print the SQL -->
+
+    </session-factory>
+</hibernate-configuration>
